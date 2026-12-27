@@ -1,4 +1,5 @@
 import { highlight } from "@/lib/highlight";
+import { CodeCopyButton } from "./code-copy-button";
 
 interface CodeBlockProps {
   code: string;
@@ -14,9 +15,9 @@ export async function CodeBlock({ code, lang, label: labelProp }: CodeBlockProps
     <div className="codeblock" data-lang={lang}>
       <div className="code-head">
         <span className="lang-tag">{label}</span>
-        <span className="dots">• • •</span>
+        <CodeCopyButton code={code} label={label} />
       </div>
-      <div dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="code-body" dangerouslySetInnerHTML={{ __html: html }} />
     </div>
   );
 }

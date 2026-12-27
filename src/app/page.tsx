@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { topics } from "@/lib/nav-config";
+import { numberedTopics } from "@/lib/nav-config";
 import { XCard } from "@/components/x-card";
+import { HomeHeroActions } from "@/components/home-hero-actions";
+import { HomeCurriculum } from "@/components/home-curriculum";
 
 export default function HomePage() {
-  const first = topics[0];
+  const first = numberedTopics[0];
 
   return (
     <>
@@ -16,72 +18,70 @@ export default function HomePage() {
             <span className="accent-cyan">Bytes</span>
           </h1>
           <p className="home-tagline">
-            A growing field guide. Real <strong>Rust</strong> and{" "}
-            <strong>C</strong> code. Three depth levels on every page: beginner,
-            intermediate, advanced.
-            <br />
-            From electrons switching states to UTF-8 encoding the emoji in your
-            text. Every topic builds on the one before it.
+            A layered field guide from transistors to zero-knowledge proofs. Real{" "}
+            <strong>Rust</strong> and <strong>C</strong> side by side, with interactive
+            simulators and three depth levels on every page.
           </p>
+          <HomeHeroActions />
         </div>
         <XCard />
       </section>
 
-      <div className="topic-grid">
-        {topics.map((t) => (
-          <Link
-            key={t.href}
-            href={t.href}
-            className="home-topic-card"
-            style={{ ["--card-accent" as string]: t.accent }}
-          >
-            <span className="home-topic-num">
-              {t.num ? `${t.num} / ` : ""}
-              {t.label.toUpperCase()}
-            </span>
-            <span className="home-topic-title">{t.label}</span>
-            <p className="home-topic-desc">{t.desc}</p>
-            <div className="topic-levels" aria-hidden="true">
-              {Array.from({ length: t.levels }).map((_, i) => (
-                <div key={i} className="lvl-pip active" />
-              ))}
-            </div>
-            <span className="home-topic-arrow" aria-hidden="true">
-              →
-            </span>
-          </Link>
-        ))}
-      </div>
+      <HomeCurriculum />
 
       <div className="stack-section">
-        <p className="stack-label">The abstraction stack (reading order)</p>
-        <div className="stack-layers">
-          <div className="stack-layer">
-            <div className="stack-layer-name">Application</div>
-            <div className="stack-layer-val">Your program, strings, numbers</div>
-          </div>
-          <div className="stack-layer hl-cyan">
-            <div className="stack-layer-name">Encoding</div>
-            <div className="stack-layer-val">
-              ASCII · UTF-8 · Unicode codepoints
+        <div className="stack-grid">
+          <div>
+            <p className="stack-label">The abstraction stack (reading order)</p>
+            <div className="stack-layers">
+              <div className="stack-layer hl-violet">
+                <div className="stack-layer-name">Cryptography</div>
+                <div className="stack-layer-val">
+                  ECC · Digital Signatures · SHA-256 · AES · ZK Proofs
+                </div>
+              </div>
+              <div className="stack-layer hl-cyan">
+                <div className="stack-layer-name">Networks</div>
+                <div className="stack-layer-val">
+                  TCP/IP · Distributed Systems · CAP · PACELC · Bitcoin
+                </div>
+              </div>
+              <div className="stack-layer hl-amber">
+                <div className="stack-layer-name">Structures</div>
+                <div className="stack-layer-val">
+                  Arrays · Linked Lists · Hashing · Trees · Graphs · Big O
+                </div>
+              </div>
+              <div className="stack-layer hl-lime">
+                <div className="stack-layer-name">Systems</div>
+                <div className="stack-layer-val">
+                  CPU · RAM &amp; Virtual Memory · OS · Pointers · Runtime
+                </div>
+              </div>
+              <div className="stack-layer hl-magenta">
+                <div className="stack-layer-name">Hardware</div>
+                <div className="stack-layer-val">
+                  Number Systems · Binary · ASCII &amp; UTF-8 · Logic Gates
+                </div>
+              </div>
             </div>
           </div>
-          <div className="stack-layer hl-lime">
-            <div className="stack-layer-name">Bit patterns</div>
-            <div className="stack-layer-val">
-              Binary · hex · two&apos;s complement
-            </div>
-          </div>
-          <div className="stack-layer hl-magenta">
-            <div className="stack-layer-name">Hardware</div>
-            <div className="stack-layer-val">
-              Transistors · logic gates · adders
-            </div>
-          </div>
-          <div className="stack-layer">
-            <div className="stack-layer-name">Physics</div>
-            <div className="stack-layer-val">
-              Electrons · voltage levels · CMOS
+
+          <div className="stack-guide-card">
+            <p className="stack-label">How every page is structured</p>
+            <div className="stack-tier-list">
+              <div className="stack-tier-item">
+                <span className="stack-tier-badge is-beginner">01 Beginner</span>
+                <p>Intuition first. Physical analogies, live widgets, and zero assumed jargon.</p>
+              </div>
+              <div className="stack-tier-item">
+                <span className="stack-tier-badge is-intermediate">02 Intermediate</span>
+                <p>How the machine implements it, with runnable-style Rust &amp; C comparisons.</p>
+              </div>
+              <div className="stack-tier-item">
+                <span className="stack-tier-badge is-advanced">03 Advanced</span>
+                <p>Edge cases, failure modes, hardware realities, and real-world system tradeoffs.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -96,7 +96,7 @@ export default function HomePage() {
           Start with {first.label} →
         </Link>
         <span className="reading-time">
-          {topics.length} topics &nbsp;·&nbsp; Beginner → Advanced each
+          {numberedTopics.length} topics &nbsp;·&nbsp; Beginner → Advanced each
         </span>
       </div>
     </>

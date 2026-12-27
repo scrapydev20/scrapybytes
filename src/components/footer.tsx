@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { topicLinks } from "@/lib/nav-config";
+import { philosophyTopic, topics, tracks } from "@/lib/nav-config";
 
 function XIcon() {
   return (
@@ -18,14 +18,13 @@ function XIcon() {
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="footer-inner">
-        <div>
+      <div className="footer-inner footer-inner-expanded">
+        <div className="footer-brand-col">
           <div className="footer-brand">
             scrapy<b>bytes</b>
           </div>
           <p className="footer-tag">
-            A layered field guide to the foundations of computing, built for the curious, the
-            rigorous, and everyone in between.
+            A layered field guide to the foundations of computing — taught from first principles with Rust &amp; C side by side.
           </p>
           <div className="footer-social">
             <a
@@ -38,45 +37,44 @@ export function Footer() {
               <span>@ashutoshrana_20</span>
             </a>
           </div>
+          <div className="footer-meta-links">
+            <Link href={philosophyTopic.href}>Philosophy</Link>
+            <Link href="/sponsors">Sponsors</Link>
+            <Link href="/pricing">Pricing &amp; FAQ</Link>
+          </div>
         </div>
-        <div className="footer-col">
-          <h4>topics</h4>
-          <ul>
-            {topicLinks.map(({ href, label }) => (
-              <li key={href}>
-                <Link href={href}>{label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="footer-col">
-          <h4>levels</h4>
-          <ul>
-            <li>
-              <span style={{ color: "var(--neon-lime)" }}>Beginner</span>
-            </li>
-            <li>
-              <span style={{ color: "var(--neon-cyan)" }}>Intermediate</span>
-            </li>
-            <li>
-              <span style={{ color: "var(--neon-magenta)" }}>Advanced</span>
-            </li>
-          </ul>
-          <h4 style={{ marginTop: "1.4rem" }}>elsewhere</h4>
-          <ul>
-            <li>
-              <Link href="/sponsors">Sponsorship tiers</Link>
-            </li>
-            <li>
-              <Link href="/pricing">Sponsor details &amp; FAQ</Link>
-            </li>
-          </ul>
+
+        <div className="footer-tracks">
+          {tracks.map((track) => {
+            const trackTopics = topics.filter((t) => t.track === track.id);
+            return (
+              <div key={track.id} className="footer-col">
+                <h4 style={{ ["--track-accent" as string]: track.accent }}>
+                  <span>{track.shortLabel}</span>
+                  <span className="footer-track-range">{track.range}</span>
+                </h4>
+                <ul>
+                  {trackTopics.map((t) => (
+                    <li key={t.href}>
+                      <Link href={t.href}>
+                        <span className="footer-topic-num">{t.num}</span>
+                        <span>{t.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </div>
+
       <div className="footer-bottom">
-        <span>{"// © Ashutosh Rana 2026 · scrapybytes.vercel.app · root.system v0.1"}</span>
-        <span>
-          made with <span style={{ color: "var(--neon-magenta)" }}>█</span> bits
+        <span>{"// © Ashutosh Rana 2026 · ScrapyBytes"}</span>
+        <span className="footer-levels-legend">
+          <span style={{ color: "var(--neon-lime)" }}>● Beginner</span>
+          <span style={{ color: "var(--neon-cyan)" }}>● Intermediate</span>
+          <span style={{ color: "var(--neon-magenta)" }}>● Advanced</span>
         </span>
       </div>
     </footer>

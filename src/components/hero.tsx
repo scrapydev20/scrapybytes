@@ -9,9 +9,9 @@ interface HeroProps {
 export function Hero({ eyebrow, titleHtml, ledeHtml, children }: HeroProps) {
   return (
     <section className="hero">
-      <div className="eyebrow fade-up">{eyebrow}</div>
-      <h1 className="title fade-up delay-1" dangerouslySetInnerHTML={{ __html: titleHtml }} />
-      <p className="lede fade-up delay-2" dangerouslySetInnerHTML={{ __html: ledeHtml }} />
+      <div className="eyebrow">{eyebrow}</div>
+      <h1 className="title" dangerouslySetInnerHTML={{ __html: titleHtml }} />
+      <p className="lede" dangerouslySetInnerHTML={{ __html: ledeHtml }} />
       {children}
     </section>
   );

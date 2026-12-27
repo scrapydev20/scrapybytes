@@ -56,6 +56,7 @@ export async function LevelSection({
 
   return (
     <section
+      id={`level-${content.level}`}
       className={levelClass}
       style={accent ? { ["--page-accent" as string]: accent } : undefined}
     >

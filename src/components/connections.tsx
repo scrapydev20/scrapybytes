@@ -38,7 +38,7 @@ export function Connections({ label, data }: { label: string; data: ConnectionsD
           >
             <span className="hconn-badge">{topic.label}</span>
             <p className="hconn-text" dangerouslySetInnerHTML={{ __html: text }} />
-            <span className="hconn-link">scrapybytes.vercel.app{topic.href} →</span>
+            <span className="hconn-link">{topic.href} →</span>
           </Link>
         ))}
       </div>

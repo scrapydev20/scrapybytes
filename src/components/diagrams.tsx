@@ -3727,39 +3727,42 @@ function EcbPenguinDiagram() {
 function AlibabaCaveDiagram() {
   return (
     <DiagramFrame
-      viewBox="0 0 640 320"
+      viewBox="0 0 640 335"
       ariaLabel="A top-down view of the Ali Baba cave. One entrance at the top splits into a left path and a right path that meet at a magic door at the bottom. Peggy, who knows the secret word, can pass through the door, so she can always exit from whichever side Victor calls. Victor waits at the entrance and learns nothing about the word."
     >
       <text x="0" y="20" className={groupTitle}>THE ALI BABA CAVE: one door, one secret word</text>
 
-      {/* the ring: outer and inner arcs forming the two paths */}
-      <path d="M 320 60 A 180 110 0 0 0 140 250" fill="none" stroke="var(--neon-cyan)" strokeWidth={3} />
-      <path d="M 320 60 A 180 110 0 0 1 500 250" fill="none" stroke="var(--neon-cyan)" strokeWidth={3} />
+      {/* the ring: outer arcs starting cleanly from the entrance box edges */}
+      <path d="M 280 56 C 175 68, 130 145, 145 246" fill="none" stroke="var(--neon-cyan)" strokeWidth={3} />
+      <path d="M 360 56 C 465 68, 510 145, 495 246" fill="none" stroke="var(--neon-cyan)" strokeWidth={3} />
 
       {/* entrance */}
-      <rect x={280} y={42} width={80} height={28} className={`${cell} tone-amber`} rx="4" />
-      <text x={320} y={61} textAnchor="middle" className={`${cellValue} tone-amber`} style={{ fontSize: "12px" }}>entrance</text>
+      <rect x={276} y={42} width={88} height={28} className={`${cell} tone-amber`} rx="4" />
+      <text x={320} y={60} textAnchor="middle" className={`${cellValue} tone-amber`} style={{ fontSize: "12px" }}>entrance</text>
 
       {/* path labels */}
-      <text x={150} y={150} textAnchor="middle" className={`${cellValue} tone-cyan`} style={{ fontSize: "13px" }}>LEFT</text>
-      <text x={490} y={150} textAnchor="middle" className={`${cellValue} tone-cyan`} style={{ fontSize: "13px" }}>RIGHT</text>
+      <text x={112} y={160} textAnchor="middle" className={`${cellValue} tone-cyan`} style={{ fontSize: "13px" }}>LEFT</text>
+      <text x={528} y={160} textAnchor="middle" className={`${cellValue} tone-cyan`} style={{ fontSize: "13px" }}>RIGHT</text>
 
       {/* the magic door at the bottom */}
-      <rect x={285} y={236} width={70} height={30} className={`${cell} tone-rose`} rx="4" />
-      <text x={320} y={256} textAnchor="middle" className={`${cellValue} tone-rose`} style={{ fontSize: "12px" }}>door</text>
-      <line x1={140} y1={250} x2={285} y2={251} className="diagram-divider" />
-      <line x1={355} y1={251} x2={500} y2={250} className="diagram-divider" />
+      <line x1={145} y1={246} x2={282} y2={246} className="diagram-divider" />
+      <line x1={358} y1={246} x2={495} y2={246} className="diagram-divider" />
+      <rect x={282} y={231} width={76} height={30} className={`${cell} tone-rose`} rx="4" />
+      <text x={320} y={251} textAnchor="middle" className={`${cellValue} tone-rose`} style={{ fontSize: "12px" }}>door</text>
 
       {/* Victor at the entrance, Peggy inside */}
-      <circle cx={320} cy={92} r="11" className={`${cell} tone-amber`} />
-      <text x={320} y={96} textAnchor="middle" className={note}>V</text>
-      <text x={320} y={122} textAnchor="middle" className={note}>Victor calls a side</text>
+      <circle cx={320} cy={96} r="11" className={`${cell} tone-amber`} />
+      <text x={320} y={100} textAnchor="middle" className={note}>V</text>
+      <text x={320} y={124} textAnchor="middle" className={note}>Victor calls a side</text>
 
-      <circle cx={150} cy={120} r="11" className={`${cell} tone-cyan`} />
-      <text x={150} y={124} textAnchor="middle" className={note}>P</text>
+      <circle cx={192} cy={136} r="11" className={`${cell} tone-cyan`} />
+      <text x={192} y={140} textAnchor="middle" className={note}>P</text>
 
-      <text x="0" y="300" className={note}>
-        Victor shouts a random side; Peggy always emerges from it. only the door (the secret) lets her cross when she must.
+      <text x="0" y="294" className={note}>
+        Victor shouts a random side; Peggy always emerges from it.
+      </text>
+      <text x="0" y="314" className={note}>
+        Only the door (the secret word) lets her cross when she must.
       </text>
     </DiagramFrame>
   );
@@ -3772,38 +3775,38 @@ function AlibabaCaveDiagram() {
 function FiatShamirDiagram() {
   return (
     <DiagramFrame
-      viewBox="0 0 720 250"
+      viewBox="0 0 760 255"
       ariaLabel="The Fiat-Shamir heuristic. In the interactive protocol the prover sends a commitment R, the verifier sends a random challenge, and the prover sends a response. Fiat-Shamir replaces the verifier's random challenge with a hash of the commitment and public inputs, so the prover computes the challenge themselves and the proof becomes a single non-interactive artifact."
     >
       <text x="0" y="20" className={groupTitle}>FIAT-SHAMIR: the hash function becomes the verifier</text>
 
       {/* interactive */}
       <text x="0" y="48" className={`${cellLabel}`}>INTERACTIVE</text>
-      <rect x={0} y={58} width={150} height={34} className={`${cell} tone-cyan`} rx="4" />
-      <text x={75} y={80} textAnchor="middle" className={note}>prover: R = k·G</text>
-      <line className={`${arrow} tone-mute`} x1={150} y1={75} x2={230} y2={75} markerEnd="url(#diag-arrow-mute)" />
-      <rect x={230} y={58} width={170} height={34} className={`${cell} tone-amber`} rx="4" />
-      <text x={315} y={80} textAnchor="middle" className={note}>verifier: random challenge</text>
-      <line className={`${arrow} tone-mute`} x1={400} y1={75} x2={480} y2={75} markerEnd="url(#diag-arrow-mute)" />
-      <rect x={480} y={58} width={170} height={34} className={`${cell} tone-cyan`} rx="4" />
-      <text x={565} y={80} textAnchor="middle" className={note}>prover: s = k + e·x</text>
-      <text x={660} y={80} className={note}>live</text>
+      <rect x={0} y={58} width={155} height={34} className={`${cell} tone-cyan`} rx="4" />
+      <text x={77.5} y={79} textAnchor="middle" className={note}>prover: R = k·G</text>
+      <line className={`${arrow} tone-mute`} x1={155} y1={75} x2={220} y2={75} markerEnd="url(#diag-arrow-mute)" />
+      <rect x={220} y={58} width={225} height={34} className={`${cell} tone-amber`} rx="4" />
+      <text x={332.5} y={79} textAnchor="middle" className={note}>verifier: random challenge</text>
+      <line className={`${arrow} tone-mute`} x1={445} y1={75} x2={510} y2={75} markerEnd="url(#diag-arrow-mute)" />
+      <rect x={510} y={58} width={185} height={34} className={`${cell} tone-cyan`} rx="4" />
+      <text x={602.5} y={79} textAnchor="middle" className={note}>prover: s = k + e·x</text>
+      <text x={710} y={79} className={note}>live</text>
 
       {/* non-interactive */}
       <text x="0" y="138" className={`${cellLabel}`}>NON-INTERACTIVE</text>
-      <rect x={0} y={148} width={150} height={34} className={`${cell} tone-cyan`} rx="4" />
-      <text x={75} y={170} textAnchor="middle" className={note}>prover: R = k·G</text>
-      <line className={`${arrow} tone-violet`} x1={150} y1={165} x2={230} y2={165} markerEnd="url(#diag-arrow-mute)" />
-      <rect x={230} y={148} width={210} height={34} className={`${cell} tone-violet`} rx="4" />
-      <text x={335} y={170} textAnchor="middle" className={`${cellValue} tone-violet`} style={{ fontSize: "11px" }}>e = SHA-256(R || public || msg)</text>
-      <line className={`${arrow} tone-violet`} x1={440} y1={165} x2={510} y2={165} markerEnd="url(#diag-arrow-mute)" />
-      <rect x={510} y={148} width={170} height={34} className={`${cell} tone-cyan`} rx="4" />
-      <text x={595} y={170} textAnchor="middle" className={note}>s = k + e·x</text>
+      <rect x={0} y={148} width={155} height={34} className={`${cell} tone-cyan`} rx="4" />
+      <text x={77.5} y={169} textAnchor="middle" className={note}>prover: R = k·G</text>
+      <line className={`${arrow} tone-violet`} x1={155} y1={165} x2={220} y2={165} markerEnd="url(#diag-arrow-mute)" />
+      <rect x={220} y={148} width={225} height={34} className={`${cell} tone-violet`} rx="4" />
+      <text x={332.5} y={169} textAnchor="middle" className={`${cellValue} tone-violet`} style={{ fontSize: "11px" }}>e = SHA-256(R || public || msg)</text>
+      <line className={`${arrow} tone-violet`} x1={445} y1={165} x2={510} y2={165} markerEnd="url(#diag-arrow-mute)" />
+      <rect x={510} y={148} width={185} height={34} className={`${cell} tone-cyan`} rx="4" />
+      <text x={602.5} y={169} textAnchor="middle" className={note}>s = k + e·x</text>
 
-      <text x="0" y="214" className={note}>
+      <text x="0" y="216" className={note}>
         the prover commits to R before hashing it, and SHA-256 is one-way, so they cannot rig the challenge.
       </text>
-      <text x="0" y="236" className="diagram-note tone-amber">
+      <text x="0" y="238" className="diagram-note tone-amber">
         a Schnorr signature is exactly this: a non-interactive zero knowledge proof of knowing the private key.
       </text>
     </DiagramFrame>

@@ -1,3 +1,79 @@
+export type TrackId =
+  | "bits-silicon"
+  | "systems-runtime"
+  | "memory-structures"
+  | "networks-blockchain"
+  | "algorithms-graphs"
+  | "cryptography"
+  | "manifesto";
+
+export type TrackMeta = {
+  id: Exclude<TrackId, "manifesto">;
+  label: string;
+  shortLabel: string;
+  series: "Series 1" | "Series 2";
+  range: string;
+  accent: string;
+  summary: string;
+};
+
+export const tracks: TrackMeta[] = [
+  {
+    id: "bits-silicon",
+    label: "Bits & Silicon",
+    shortLabel: "Bits & Silicon",
+    series: "Series 1",
+    range: "01–04",
+    accent: "var(--neon-lime)",
+    summary: "Number bases, binary physics, character encoding, and physical logic gates.",
+  },
+  {
+    id: "systems-runtime",
+    label: "Systems & Runtime",
+    shortLabel: "Systems",
+    series: "Series 1",
+    range: "05–10",
+    accent: "var(--neon-amber)",
+    summary: "How CPUs execute instructions, manage memory, run an OS, and map variables & pointers.",
+  },
+  {
+    id: "memory-structures",
+    label: "Memory Structures",
+    shortLabel: "Structures",
+    series: "Series 1",
+    range: "11–14",
+    accent: "var(--neon-saffron)",
+    summary: "Contiguous arrays, pointer chains, hash fingerprints, and nodes across scales.",
+  },
+  {
+    id: "networks-blockchain",
+    label: "Networks & Blockchain",
+    shortLabel: "Distributed",
+    series: "Series 1",
+    range: "15–19",
+    accent: "var(--neon-bitcoin)",
+    summary: "Packets, distributed agreement, CAP & PACELC tradeoffs, and Bitcoin end to end.",
+  },
+  {
+    id: "algorithms-graphs",
+    label: "Algorithms & Graphs",
+    shortLabel: "Algorithms",
+    series: "Series 1",
+    range: "20–26",
+    accent: "var(--neon-cyan)",
+    summary: "Recursion, Big O scaling, sorting, searching, stacks, queues, trees, and graph routing.",
+  },
+  {
+    id: "cryptography",
+    label: "Cryptography",
+    shortLabel: "Cryptography",
+    series: "Series 2",
+    range: "27–32",
+    accent: "var(--neon-violet)",
+    summary: "Elliptic curves, digital signatures, SHA-256 internals, AES, and zero-knowledge proofs.",
+  },
+];
+
 export type Topic = {
   href: string;
   /** Display name in nav and on the topic card. */
@@ -5,6 +81,8 @@ export type Topic = {
   /** Two-digit curriculum ordinal shown on the home card and nav. Omitted for
    *  pages outside the numbered sequence, such as Philosophy. */
   num?: string;
+  /** Curriculum track grouping for navigation, filtering, and footer layout. */
+  track: TrackId;
   /** CSS color value used for the title, level pips, and hover underline. */
   accent: string;
   /** One-line description for the home topic card. */
@@ -23,6 +101,7 @@ export const topics: Topic[] = [
     href: "/number-systems",
     label: "Number Systems",
     num: "01",
+    track: "bits-silicon",
     accent: "var(--neon-emerald)",
     desc: "Decimal, binary, octal, hex, plus the weirder ones. Why programmers move between bases, and how.",
     levels: 3,
@@ -31,6 +110,7 @@ export const topics: Topic[] = [
     href: "/binary",
     label: "Binary",
     num: "02",
+    track: "bits-silicon",
     accent: "var(--neon-lime)",
     desc: "Two symbols. Infinite meaning. Counting, shifting, two's complement, IEEE 754 floats.",
     levels: 3,
@@ -39,6 +119,7 @@ export const topics: Topic[] = [
     href: "/ascii",
     label: "ASCII",
     num: "03",
+    track: "bits-silicon",
     accent: "var(--neon-cyan)",
     desc: "The agreement that turns bit patterns into language. 7-bit ASCII, control codes, and the leap to UTF-8.",
     levels: 3,
@@ -47,6 +128,7 @@ export const topics: Topic[] = [
     href: "/logic-gates",
     label: "Logic Gates",
     num: "04",
+    track: "bits-silicon",
     accent: "var(--neon-magenta)",
     desc: "The physical switches that are the bits. CMOS transistors, NAND universality, adders.",
     levels: 3,
@@ -55,6 +137,7 @@ export const topics: Topic[] = [
     href: "/cpu",
     label: "CPU",
     num: "05",
+    track: "systems-runtime",
     accent: "var(--neon-violet)",
     desc: "Wire it all together. Fetch-decode-execute, registers and ALUs, pipelines, caches, branch prediction.",
     levels: 3,
@@ -63,6 +146,7 @@ export const topics: Topic[] = [
     href: "/memory",
     label: "Memory",
     num: "06",
+    track: "systems-runtime",
     accent: "var(--neon-amber)",
     desc: "Where state lives. RAM vs ROM, stack vs heap, virtual memory, and how Rust, C and GC'd languages manage it.",
     levels: 3,
@@ -71,6 +155,7 @@ export const topics: Topic[] = [
     href: "/operating-system",
     label: "Operating System",
     num: "07",
+    track: "systems-runtime",
     accent: "var(--neon-azure)",
     desc: "One CPU, hundreds of programs. Kernel vs user mode, syscalls, processes, threads, schedulers, virtual memory.",
     levels: 3,
@@ -79,6 +164,7 @@ export const topics: Topic[] = [
     href: "/variables",
     label: "Variables",
     num: "08",
+    track: "systems-runtime",
     accent: "var(--neon-rose)",
     desc: "What `let x = 42` actually does. Stack vs heap, primitive vs dynamic, alignment, and lifetime, in Rust and C.",
     levels: 3,
@@ -87,6 +173,7 @@ export const topics: Topic[] = [
     href: "/pointers",
     label: "Pointers",
     num: "09",
+    track: "systems-runtime",
     accent: "var(--neon-mint)",
     desc: "A number that means somewhere. Why pointers power every data structure, and the five classic bugs. C raw pointers vs Rust ownership.",
     levels: 3,
@@ -95,6 +182,7 @@ export const topics: Topic[] = [
     href: "/compile-vs-runtime",
     label: "Compile vs Runtime",
     num: "10",
+    track: "systems-runtime",
     accent: "var(--neon-coral)",
     desc: "Two phases of every program. What gets decided when, why pushing work earlier matters, and how the split shows up in every layer above.",
     levels: 3,
@@ -103,6 +191,7 @@ export const topics: Topic[] = [
     href: "/arrays",
     label: "Arrays",
     num: "11",
+    track: "memory-structures",
     accent: "var(--neon-saffron)",
     desc: "Houses on a numbered street. Contiguous memory, O(1) indexing, cache locality, and the structure underneath every other data structure.",
     levels: 3,
@@ -111,6 +200,7 @@ export const topics: Topic[] = [
     href: "/linked-list",
     label: "Linked List",
     num: "12",
+    track: "memory-structures",
     accent: "var(--neon-iris)",
     desc: "A chain of nodes, each one pointing at the next. The data structure that trades cache locality for cheap inserts, and the one every other pointer-y structure is built from.",
     levels: 3,
@@ -119,6 +209,7 @@ export const topics: Topic[] = [
     href: "/hashing",
     label: "Hashing",
     num: "13",
+    track: "memory-structures",
     accent: "var(--neon-flame)",
     desc: "A fingerprint for anything. Hash functions, hash maps, collision handling, cryptographic hashes, Merkle trees, and the chain in blockchain.",
     levels: 3,
@@ -127,6 +218,7 @@ export const topics: Topic[] = [
     href: "/nodes",
     label: "Nodes",
     num: "14",
+    track: "memory-structures",
     accent: "var(--neon-teal)",
     desc: "One word, three scales. A node in a data structure, a node on a network, a node in a blockchain. The same essential pattern, applied from bytes to billion-dollar systems.",
     levels: 3,
@@ -135,6 +227,7 @@ export const topics: Topic[] = [
     href: "/networking",
     label: "Networking",
     num: "15",
+    track: "networks-blockchain",
     accent: "var(--neon-sky)",
     desc: "Where one machine becomes many. IP addresses, packets, TCP/IP, routing, sockets, and why every previous topic shows up the moment two computers talk.",
     levels: 3,
@@ -143,6 +236,7 @@ export const topics: Topic[] = [
     href: "/distributed-systems",
     label: "Distributed Systems",
     num: "16",
+    track: "networks-blockchain",
     accent: "var(--neon-indigo)",
     desc: "No single machine knows everything. Many computers, no central authority, eventual agreement. CAP theorem, gossip, Byzantine fault tolerance, and why this is the page right before blockchain.",
     levels: 3,
@@ -151,6 +245,7 @@ export const topics: Topic[] = [
     href: "/cap-theorem",
     label: "CAP Theorem",
     num: "17",
+    track: "networks-blockchain",
     accent: "var(--neon-crimson)",
     desc: "You can only guarantee two. Consistency, availability, partition tolerance: pick any two. The silent tradeoff every database, app, and blockchain quietly made without telling you.",
     levels: 3,
@@ -159,6 +254,7 @@ export const topics: Topic[] = [
     href: "/pacelc",
     label: "PACELC",
     num: "18",
+    track: "networks-blockchain",
     accent: "var(--neon-grape)",
     desc: "CAP told you what breaks. PACELC tells you what you choose every second. Latency vs consistency on every request, even when the network is perfectly healthy.",
     levels: 3,
@@ -167,6 +263,7 @@ export const topics: Topic[] = [
     href: "/blockchain",
     label: "Blockchain",
     num: "19",
+    track: "networks-blockchain",
     accent: "var(--neon-bitcoin)",
     desc: "The capstone. From one transistor in 1947 to a financial network nobody owns. How every previous topic stacks into Bitcoin, end to end, with nothing missing.",
     levels: 3,
@@ -175,6 +272,7 @@ export const topics: Topic[] = [
     href: "/recursion",
     label: "Recursion",
     num: "20",
+    track: "algorithms-graphs",
     accent: "var(--neon-violet)",
     desc: "A function that calls itself, until it doesn't. The most elegant idea in programming and the fastest way to crash a server. The base case is survival.",
     levels: 3,
@@ -183,6 +281,7 @@ export const topics: Topic[] = [
     href: "/big-o",
     label: "Big O Notation",
     num: "21",
+    track: "algorithms-graphs",
     accent: "var(--neon-emerald)",
     desc: "Same answer, 317 years apart. Big O is not about speed, it is about how code scales. The lens that makes the whole curriculum coherent, from arrays to Bitcoin's security.",
     levels: 3,
@@ -191,6 +290,7 @@ export const topics: Topic[] = [
     href: "/sorting",
     label: "Sorting Algorithms",
     num: "22",
+    track: "algorithms-graphs",
     accent: "var(--neon-cyan)",
     desc: "Before you can find anything you have to sort everything. Bubble sort, merge sort, quicksort, and what your language actually uses in production.",
     levels: 3,
@@ -199,6 +299,7 @@ export const topics: Topic[] = [
     href: "/searching",
     label: "Searching Algorithms",
     num: "23",
+    track: "algorithms-graphs",
     accent: "var(--neon-azure)",
     desc: "Find it fast, or wait forever. Linear vs binary search, the overflow bug, interpolation and exponential search, and why Bitcoin uses hashing and sorting together.",
     levels: 3,
@@ -207,6 +308,7 @@ export const topics: Topic[] = [
     href: "/stacks-queues",
     label: "Stacks & Queues",
     num: "24",
+    track: "algorithms-graphs",
     accent: "var(--neon-violet)",
     desc: "Two rules each, everything else follows. LIFO and FIFO, the call stack you already use, ring-buffer queues, priority queues, and the Bitcoin mempool as a max-heap.",
     levels: 3,
@@ -215,6 +317,7 @@ export const topics: Topic[] = [
     href: "/trees",
     label: "Trees",
     num: "25",
+    track: "algorithms-graphs",
     accent: "var(--neon-emerald)",
     desc: "A linked list that branches. Binary search trees, balance, traversals, and the three trees running inside every Bitcoin block: Merkle, B-tree, and the recursive call tree.",
     levels: 3,
@@ -223,6 +326,7 @@ export const topics: Topic[] = [
     href: "/graphs",
     label: "Graphs",
     num: "26",
+    track: "algorithms-graphs",
     accent: "var(--neon-sky)",
     desc: "Everything is connected, not everything is a tree. Nodes, edges, BFS, DFS, Dijkstra, and the graph algorithms routing your packets, your payments, and every Bitcoin transaction.",
     levels: 3,
@@ -231,6 +335,7 @@ export const topics: Topic[] = [
     href: "/cryptography",
     label: "Intro to Cryptography",
     num: "27",
+    track: "cryptography",
     accent: "var(--neon-violet)",
     desc: "Series 2 begins. Two strangers, no shared secret, private communication anyway. Symmetric and public key crypto, hashing, signatures, Diffie-Hellman, and the maths that makes Bitcoin secure.",
     levels: 3,
@@ -239,6 +344,7 @@ export const topics: Topic[] = [
     href: "/public-key-cryptography",
     label: "Public Key Cryptography",
     num: "28",
+    track: "cryptography",
     accent: "var(--neon-cyan)",
     desc: "One key creates it, only one key opens it. Key pairs, elliptic curves, secp256k1, scalar multiplication, ECDH, HD wallets, and the Bitcoin address types built on all of it.",
     levels: 3,
@@ -247,6 +353,7 @@ export const topics: Topic[] = [
     href: "/digital-signatures",
     label: "Digital Signatures",
     num: "29",
+    track: "cryptography",
     accent: "var(--neon-magenta)",
     desc: "Two signatures and one reused number cost Sony and Bitcoin users their private keys. ECDSA, the nonce that must never repeat, RFC 6979, Schnorr, MuSig, and the signature on every transaction.",
     levels: 3,
@@ -255,6 +362,7 @@ export const topics: Topic[] = [
     href: "/hash-deep-dive",
     label: "Hash Functions Deep Dive",
     num: "30",
+    track: "cryptography",
     accent: "var(--neon-lime)",
     desc: "Open the SHA-256 black box. 64 rounds, 8 state words, 64 constants, built from the same XOR and bit rotations from page two and four. Plus HMAC, length extension, and password hashing.",
     levels: 3,
@@ -263,6 +371,7 @@ export const topics: Topic[] = [
     href: "/aes",
     label: "Symmetric Encryption & AES",
     num: "31",
+    track: "cryptography",
     accent: "var(--neon-amber)",
     desc: "Ten rounds of XOR with structure, unbreakable for a billion years. The AES state, the S-box, ShiftRows, MixColumns, the modes from ECB to GCM, and where AES wraps every Bitcoin secret.",
     levels: 3,
@@ -271,6 +380,7 @@ export const topics: Topic[] = [
     href: "/zero-knowledge-proofs",
     label: "Zero Knowledge Proofs",
     num: "32",
+    track: "cryptography",
     accent: "var(--neon-violet)",
     desc: "Prove you know a secret without revealing it. The Ali Baba cave, completeness, soundness, Fiat-Shamir, Pedersen commitments, zk-SNARKs and zk-STARKs, and the rollups scaling blockchain 1000x. The finale of Series 2.",
     levels: 3,
@@ -278,10 +388,18 @@ export const topics: Topic[] = [
   {
     href: "/philosophy",
     label: "Philosophy",
+    track: "manifesto",
     accent: "var(--neon-amber)",
     desc: "Why Scrapy. The mindset behind learning computing from the root up.",
     levels: 3,
   },
 ];
+
+export const numberedTopics = topics.filter((t) => Boolean(t.num));
+export const philosophyTopic = topics.find((t) => t.track === "manifesto")!;
+
+export function getTopicSlug(topic: Topic): string {
+  return topic.href.replace(/^\//, "");
+}
 
 export const topicLinks = topics.map(({ href, label }) => ({ href, label }));
