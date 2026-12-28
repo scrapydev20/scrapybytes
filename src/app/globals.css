@@ -92,7 +92,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* All atmosphere layered into ONE fixed pseudo-element.
@@ -151,7 +151,6 @@ body::after {
      palette like this one. */
   background: rgba(10, 10, 15, 0.92);
   border-bottom: 1px solid var(--line);
-  will-change: transform;
 }
 
 /* Keep the soft blur for browsers that handle it cheaply, but
@@ -303,6 +302,14 @@ body::after {
 }
 
 @media (max-width: 720px) {
+  .nav {
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nav-inner {
+    padding: 0.5rem var(--pad);
+  }
   .nav-toggle {
     display: flex;
   }
@@ -310,7 +317,9 @@ body::after {
     display: block;
   }
 
-  /* Hide links inline; show as vertical drawer when open. */
+  /* Hide links inline; show as vertical drawer when open.
+     visibility: hidden ensures closed links cannot intercept
+     touch gestures, scrolling, or keyboard focus. */
   .nav-links {
     position: absolute;
     top: 100%;
@@ -322,22 +331,29 @@ body::after {
     background: var(--bg-1);
     border-bottom: 1px solid var(--line);
     font-size: 0.95rem;
-    max-height: calc(100dvh - 56px);
+    max-height: calc(100dvh - 57px);
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     transform: translateY(-12px);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transition:
       transform 0.18s ease,
-      opacity 0.18s ease;
+      opacity 0.18s ease,
+      visibility 0s linear 0.18s;
     z-index: 41;
   }
   .nav-links[data-open="true"] {
     transform: translateY(0);
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
+    transition:
+      transform 0.18s ease,
+      opacity 0.18s ease,
+      visibility 0s;
   }
   .nav-links li {
     width: 100%;
@@ -375,7 +391,7 @@ body::after {
   .nav-dropdown-panel {
     position: static;
     opacity: 1;
-    pointer-events: auto;
+    pointer-events: inherit;
     transform: none;
     box-shadow: none;
     border: 0;
@@ -994,13 +1010,13 @@ code:not(pre code) {
 }
 
 .grid-2 {
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
 }
 .grid-3 {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
 }
 .grid-4 {
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
 }
 
 .card {
@@ -9039,7 +9055,7 @@ a.card,
     max-height: none;
     overflow: visible;
     opacity: 1;
-    pointer-events: auto;
+    pointer-events: inherit;
     transform: none;
     box-shadow: none;
     border: 0;
@@ -9136,6 +9152,8 @@ a.card,
 
 .cmdk-results {
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 0.45rem;
   display: flex;
   flex-direction: column;
@@ -9594,7 +9612,7 @@ a.card,
 /* Refined surfaced card grid (no broken empty grid voids!) */
 .topic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 0.9rem;
   background: transparent;
   border: 0;
@@ -9942,20 +9960,73 @@ a.card,
 }
 
 @media (max-width: 720px) {
+  /* Drop full-viewport SVG feTurbulence noise on mobile GPUs for smooth touch scroll */
+  body::after {
+    display: none;
+  }
+
   .reading-bar {
-    top: 56px;
+    top: 57px;
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   .reading-bar-id {
     display: none;
   }
   .reading-bar-inner {
-    padding: 0.45rem 0;
+    padding: 0.42rem 0;
+    gap: 0.5rem;
+  }
+  .reading-bar-levels {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .reading-bar-levels::-webkit-scrollbar {
+    display: none;
   }
   .reading-lvl-pill {
     padding: 0.3rem 0.52rem;
     font-size: 0.7rem;
+    white-space: nowrap;
+    flex: 0 0 auto;
   }
   .reading-lvl-num {
+    display: none;
+  }
+
+  /* Prevent iOS Safari auto-zoom when tapping search inputs & keep modal compact */
+  .cmdk-backdrop {
+    padding: 0.75rem;
+  }
+  .cmdk-panel {
+    max-height: calc(100dvh - 1.5rem);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #0d0e16;
+  }
+  .cmdk-input,
+  .curriculum-search input {
+    font-size: 16px;
+  }
+  .cmdk-footer {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .reading-lvl-pill {
+    padding: 0.26rem 0.44rem;
+    font-size: 0.67rem;
+  }
+  .reading-bar-meta {
+    font-size: 0.68rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body::after {
     display: none;
   }
 }
@@ -10242,6 +10313,9 @@ a.card,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .home-primary-cta,
   .home-topic-card,
   .manifesto-banner,

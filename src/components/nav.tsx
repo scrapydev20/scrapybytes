@@ -231,15 +231,16 @@ export function Nav() {
           </div>
         </div>
 
-        {drawerOpen && (
-          <button
-            type="button"
-            aria-label="Dismiss navigation backdrop"
-            className="nav-scrim"
-            onClick={() => setDrawerOpen(false)}
-          />
-        )}
       </nav>
+
+      {drawerOpen && (
+        <button
+          type="button"
+          aria-label="Dismiss navigation backdrop"
+          className="nav-scrim"
+          onClick={() => setDrawerOpen(false)}
+        />
+      )}
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </>

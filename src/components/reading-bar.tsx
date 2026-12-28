@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Clock } from "lucide-react";
 import { setLastVisitedSlug, useReaderProgress } from "@/lib/progress";
 import type { Level } from "@/types/content";
@@ -26,9 +26,11 @@ export function ReadingBar({
   readMinutes,
   levels,
 }: ReadingBarProps) {
-  const [progress, setProgress] = useState(0);
   const [activeLevel, setActiveLevel] = useState<Level>("beginner");
-  const [navHeight, setNavHeight] = useState<number>(65);
+  const [navHeight, setNavHeight] = useState<number | null>(null);
+  const progressFillRef = useRef<HTMLDivElement>(null);
+  const progressPctRef = useRef<HTMLSpanElement>(null);
+  const lastPctRef = useRef<number>(-1);
   const { mounted, completedSet } = useReaderProgress();
   const isCompleted = mounted && completedSet.has(slug);
 
@@ -38,7 +40,7 @@ export function ReadingBar({
     if (!navEl) return;
     const syncNavHeight = () => {
       const h = Math.round(navEl.getBoundingClientRect().height);
-      if (h > 0) setNavHeight(h);
+      if (h > 0) setNavHeight((prev) => (prev === h ? prev : h));
     };
     syncNavHeight();
     const ro = new ResizeObserver(syncNavHeight);
@@ -55,7 +57,8 @@ export function ReadingBar({
     setLastVisitedSlug(slug);
   }, [slug]);
 
-  // Scrubbed scroll progress + active level detection
+  // Scrubbed scroll progress (direct DOM updates to avoid per-frame React re-renders)
+  // + active level detection
   useEffect(() => {
     let rafId = 0;
 
@@ -64,10 +67,21 @@ export function ReadingBar({
       const doc = document.documentElement;
       const scrollTop = window.scrollY;
       const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      setProgress(Math.min(1, Math.max(0, scrollTop / maxScroll)));
+      const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+
+      if (progressFillRef.current) {
+        progressFillRef.current.style.transform = `scaleX(${ratio})`;
+      }
+      const pct = Math.round(ratio * 100);
+      if (pct !== lastPctRef.current) {
+        lastPctRef.current = pct;
+        if (progressPctRef.current) {
+          progressPctRef.current.textContent = `${pct}%`;
+        }
+      }
 
       // Determine active level based on viewport offset
-      const offset = navHeight + 160;
+      const offset = (navHeight ?? 65) + 160;
       let current: Level = "beginner";
       for (const lvl of levels) {
         const el = document.getElementById(`level-${lvl.level}`);
@@ -78,7 +92,7 @@ export function ReadingBar({
           }
         }
       }
-      setActiveLevel(current);
+      setActiveLevel((prev) => (prev === current ? prev : current));
     };
 
     const onScroll = () => {
@@ -111,7 +125,7 @@ export function ReadingBar({
       role="region"
       aria-label="Reading progress and level navigation"
       style={{
-        top: `${navHeight}px`,
+        ...(navHeight !== null ? { top: `${navHeight}px` } : undefined),
         ["--active-lvl-color" as string]: levelColorMap[activeLevel],
       }}
     >
@@ -148,14 +162,17 @@ export function ReadingBar({
         <div className="reading-bar-meta" aria-label={`Estimated ${readMinutes} minute read`}>
           <Clock size={12} aria-hidden="true" />
           <span>{readMinutes}m</span>
-          <span className="reading-bar-pct">{Math.round(progress * 100)}%</span>
+          <span ref={progressPctRef} className="reading-bar-pct">
+            0%
+          </span>
         </div>
       </div>
 
       <div className="reading-progress-track" aria-hidden="true">
         <div
+          ref={progressFillRef}
           className="reading-progress-fill"
-          style={{ transform: `scaleX(${progress})` }}
+          style={{ transform: "scaleX(0)" }}
         />
       </div>
     </div>
